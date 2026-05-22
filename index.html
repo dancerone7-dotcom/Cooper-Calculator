@@ -1,0 +1,1342 @@
+<!--
+  Cooper Test — VO₂max Field Test
+  ───────────────────────────────
+  Brand parity with the Weekley DEXA report:
+  - Cormorant Garamond display (300/400) + Avenir body
+  - Deep red #bc2a2a accent
+  - White rounded section cards on #FAFBFC → #F3F4F6 gradient
+  - Gradient red patient card top-right
+  - Percentile-style badges with gradient dots
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooper Test | Early Medical®</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Avenir', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #FAFBFC 0%, #F3F4F6 100%);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+/* ─────────────── Header ─────────────── */
+.header {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 2rem 3rem;
+  border-bottom: 2px solid rgba(188, 42, 42, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.practice-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #bc2a2a;
+  letter-spacing: 1px;
+}
+.report-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #4a5568;
+}
+
+/* ─────────────── Container ─────────────── */
+.container {
+  max-width: 1400px;
+  margin: 2rem auto 4rem;
+  padding: 0 2rem;
+}
+
+/* ─────────────── Title section ─────────────── */
+.title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.main-title-wrapper { flex: 1; min-width: 260px; }
+.main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: #1f2937;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+.subtitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 0.75rem;
+}
+
+/* ─────────────── Patient card ─────────────── */
+.patient-card {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(188, 42, 42, 0.95) 0%, rgba(188, 42, 42, 0.85) 100%);
+  border-radius: 1rem;
+  min-width: 280px;
+  box-shadow: 0 10px 25px rgba(188, 42, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.patient-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+.patient-card-content { position: relative; z-index: 1; }
+.patient-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.patient-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: white;
+  line-height: 1.2;
+  min-height: 2.1rem;
+}
+.patient-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex; flex-direction: column;
+  gap: 0.5rem;
+}
+.patient-detail-item {
+  display: flex; gap: 0.5rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.95);
+}
+.detail-label { font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+.detail-value { font-weight: 400; color: white; }
+
+/* ─────────────── Section ─────────────── */
+.section {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.05),
+    0 10px 15px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: visible;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(188, 42, 42, 0.08);
+  flex-wrap: wrap;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #1f2937;
+  letter-spacing: 0.5px;
+}
+.date-badge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(135deg, rgba(188, 42, 42, 0.08) 0%, rgba(188, 42, 42, 0.04) 100%);
+  border-radius: 50px;
+  color: #bc2a2a;
+  border: 1px solid rgba(188, 42, 42, 0.15);
+}
+
+/* ─────────────── Form fields ─────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.field .label-optional {
+  font-weight: 400; color: #c0c5cd; text-transform: none; letter-spacing: 0; font-size: 0.7rem;
+}
+.field input, .field select {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #1f2937;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: #bc2a2a;
+  box-shadow: 0 0 0 3px rgba(188, 42, 42, 0.1);
+}
+.field .hint {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 0.1rem;
+}
+.combo { display: flex; gap: 0; align-items: stretch; }
+.combo input { flex: 1; border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+.combo select {
+  width: auto; min-width: 70px;
+  border-top-left-radius: 0; border-bottom-left-radius: 0;
+  color: #6b7280; background: #f9fafb;
+}
+
+/* ─────────────── Modality pills ─────────────── */
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.mod {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 1rem;
+  font-family: inherit; text-align: left;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.mod:hover {
+  transform: translateY(-2px);
+  border-color: rgba(188, 42, 42, 0.3);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 8px 12px rgba(0, 0, 0, 0.04);
+}
+.mod.on {
+  border-color: #bc2a2a;
+  background: linear-gradient(135deg, rgba(188, 42, 42, 0.06) 0%, rgba(188, 42, 42, 0.02) 100%);
+  box-shadow: 0 4px 12px rgba(188, 42, 42, 0.12), inset 0 0 0 1px #bc2a2a;
+}
+.mod-ic {
+  width: 44px; height: 44px;
+  border-radius: 0.6rem;
+  background: white;
+  color: #bc2a2a;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(188, 42, 42, 0.1);
+  transition: background 0.2s, color 0.2s;
+}
+.mod.on .mod-ic {
+  background: linear-gradient(135deg, #bc2a2a 0%, #a52424 100%);
+  color: white;
+  border-color: transparent;
+}
+.mod-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.mod-txt strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 500;
+  color: #1f2937; letter-spacing: 0.2px;
+}
+.mod-txt small {
+  font-size: 0.65rem; font-weight: 600;
+  color: #9ca3af; text-transform: uppercase; letter-spacing: 1px;
+  margin-top: 0.2rem;
+}
+
+/* ─────────────── Buttons ─────────────── */
+.btn-row {
+  display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;
+  margin-top: 1.5rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #bc2a2a 0%, #a52424 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(188, 42, 42, 0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(188, 42, 42, 0.35);
+}
+.btn-ghost {
+  background: transparent;
+  color: #6b7280;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1f2937;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ─────────────── Inline error ─────────────── */
+.err-box {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(188, 42, 42, 0.06);
+  border: 1px solid rgba(188, 42, 42, 0.15);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  color: #bc2a2a;
+  display: none;
+}
+.err-box.show { display: block; }
+
+/* ─────────────── Metrics grid ─────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.metric-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  display: flex; flex-direction: column;
+  min-height: 200px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 8px 12px rgba(0, 0, 0, 0.04);
+}
+.metric-card-inner { display: flex; flex-direction: column; height: 100%; }
+.metric-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #9ca3af;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  height: 2.5rem;
+  line-height: 1.2;
+}
+.metric-value {
+  font-family: 'Avenir', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #111827;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  flex: 1;
+  display: flex; align-items: center;
+}
+.metric-unit {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: #9ca3af;
+  margin-left: 0.4rem;
+}
+.badge-container {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  align-items: center;
+  margin-top: auto;
+  min-height: 2rem;
+}
+
+/* ─────────────── Badges ─────────────── */
+.percentile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 2px 3px rgba(0, 0, 0, 0.08),
+    inset 0 1px 2px rgba(0, 0, 0, 0.06),
+    0 0.5px 1px rgba(0, 0, 0, 0.08);
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 2px rgba(0, 0, 0, 0.1),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 0.5px solid rgba(255, 255, 255, 0.6);
+}
+.badge-green   .badge-dot { background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); }
+.badge-lightgreen .badge-dot { background: linear-gradient(135deg, #86EFAC 0%, #4ADE80 100%); }
+.badge-yellow  .badge-dot { background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); }
+.badge-amber   .badge-dot { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+.badge-red     .badge-dot { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+.badge-gray    .badge-dot { background: linear-gradient(135deg, #9CA3AF 0%, #6B7280 100%); }
+
+/* ─────────────── Fitness gauge ─────────────── */
+.fitness-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.fitness-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+.fitness-status {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+.fitness-status .badge-container { justify-content: center; margin-top: 0; }
+.fitness-legend {
+  display: flex; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;
+}
+.legend-item {
+  display: inline-flex; align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6rem; font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%; flex-shrink: 0;
+  box-shadow:
+    0 0 2px rgba(0, 0, 0, 0.1),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 0.5px solid rgba(255, 255, 255, 0.6);
+}
+.fitness-indicator {
+  position: relative;
+  height: 3rem;
+  background: linear-gradient(to right,
+    #FEE2E2 0%, #FEE2E2 20%,
+    #FED7AA 20%, #FED7AA 40%,
+    #FEF3C7 40%, #FEF3C7 60%,
+    #D1FAE5 60%, #D1FAE5 80%,
+    #BBF7D0 80%, #BBF7D0 100%);
+  border-radius: 0.5rem;
+  margin-bottom: 0.25rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.fitness-marker {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: #1f2937;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.fitness-scale {
+  display: flex; justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.625rem;
+  color: #6b7280;
+  font-weight: 500;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+}
+
+/* ─────────────── Summary block ─────────────── */
+.summary {
+  background: linear-gradient(135deg, rgba(188, 42, 42, 0.04) 0%, rgba(188, 42, 42, 0.01) 100%);
+  border-left: 3px solid #bc2a2a;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #4a5568;
+  line-height: 1.7;
+}
+.summary strong { color: #1f2937; font-weight: 600; }
+
+/* ─────────────── Methodology / references ─────────────── */
+.references {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  margin-top: 1rem;
+}
+.references summary {
+  cursor: pointer; list-style: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 400;
+  color: #1f2937;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.references summary::-webkit-details-marker { display: none; }
+.references summary::after {
+  content: '+'; font-size: 1.5rem; color: #bc2a2a; font-weight: 300;
+  transition: transform 0.2s;
+}
+.references[open] summary::after { content: '−'; }
+.references-body {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: #4a5568;
+  line-height: 1.7;
+}
+.references-body code {
+  font-family: 'SF Mono', 'Monaco', monospace;
+  background: #f3f4f6;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  color: #1f2937;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.references-body ul { margin: 0.5rem 0 0 1.25rem; }
+.references-body li { margin-bottom: 0.3rem; }
+
+/* ─────────────── Page footer ─────────────── */
+.page-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+.page-footer .em { color: #bc2a2a; font-weight: 600; }
+
+/* ─────────────── Protocol intro cards ─────────────── */
+.protocol-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+@media (max-width: 820px) { .protocol-grid { grid-template-columns: 1fr; } }
+.protocol-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.05),
+    0 10px 15px rgba(0, 0, 0, 0.03);
+}
+.protocol-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #1f2937;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.3px;
+}
+.protocol-card .eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #bc2a2a;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.4rem;
+}
+.protocol-card p {
+  color: #4a5568;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-top: 0.75rem;
+}
+.protocol-card ol, .protocol-card ul {
+  margin: 0.5rem 0 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.protocol-card ol li, .protocol-card ul li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.25rem;
+  color: #4a5568;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+.protocol-card ol li:last-child, .protocol-card ul li:last-child { border-bottom: none; }
+.protocol-card ol li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 1.6rem; height: 1.6rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(188, 42, 42, 0.1) 0%, rgba(188, 42, 42, 0.05) 100%);
+  color: #bc2a2a;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(188, 42, 42, 0.2);
+}
+.protocol-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 1.05rem;
+  width: 0.4rem; height: 0.4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #bc2a2a 0%, #a52424 100%);
+}
+
+/* Modality reference table */
+.mod-ref {
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 1.25rem;
+}
+.mod-ref-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 0.75rem;
+}
+.mod-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.mod-ref-table th {
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9ca3af;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.mod-ref-table td {
+  padding: 0.65rem 0.75rem;
+  color: #4a5568;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  vertical-align: top;
+}
+.mod-ref-table tr:last-child td { border-bottom: none; }
+.mod-ref-table td.mod-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+/* ─────────────── VO₂ Max reference table (CPET parity) ─────────────── */
+.vo2max-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0 0;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.vo2max-table th {
+  background-color: #F9FAFB;
+  color: #374151;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid #E5E7EB;
+  width: 16.66%;
+}
+.vo2max-table td {
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #374151;
+  border-bottom: 1px solid #F3F4F6;
+  background-color: #FFFFFF;
+  width: 16.66%;
+}
+.vo2max-table tr:last-child td { border-bottom: none; }
+.vo2max-table tr:nth-child(even) td { background-color: #F9FAFB; }
+.vo2max-table td.current-performance {
+  background-color: rgba(25, 118, 210, 0.2) !important;
+  font-weight: 600;
+}
+.vo2max-table tr.current-age-row td {
+  background-color: rgba(25, 118, 210, 0.05) !important;
+  font-weight: 600;
+}
+.vo2max-table tr.current-age-row td.current-performance {
+  background-color: rgba(25, 118, 210, 0.28) !important;
+}
+.vo2max-table th:first-child,
+.vo2max-table td:first-child {
+  font-weight: 500;
+  border-right: 1px solid #E5E7EB;
+}
+
+/* ─────────────── Results visibility ─────────────── */
+#results-section { display: none; }
+#results-section.show { display: block; animation: fadein 0.3s ease; }
+#refstd-section { display: none; }
+#refstd-section.show { display: block; animation: fadein 0.3s ease; }
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────── Responsive ─────────────── */
+@media (max-width: 720px) {
+  .header { padding: 1.25rem 1.25rem; }
+  .container { padding: 0 1rem; margin: 1.25rem auto 2rem; }
+  .main-title { font-size: 2.4rem; }
+  .section { padding: 1.5rem; }
+  .title-section { gap: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header" id="header">
+  <div class="header-content">
+    <div class="practice-name">Early Medical®</div>
+    <div class="report-date">Cooper 12-min Field Test</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Title section -->
+  <div class="title-section">
+    <div class="main-title-wrapper">
+      <h1 class="main-title">Cooper Test<br>VO₂max Estimator</h1>
+      <div class="subtitle">12-minute aerobic fitness test</div>
+    </div>
+    <div class="patient-card">
+      <div class="patient-card-content">
+        <div class="patient-label">Patient Name</div>
+        <div class="patient-name" id="h-name">—</div>
+        <div class="patient-details">
+          <div class="patient-detail-item">
+            <span class="detail-label">Sex:</span>
+            <span class="detail-value" id="h-sex">—</span>
+          </div>
+          <div class="patient-detail-item">
+            <span class="detail-label">Age:</span>
+            <span class="detail-value" id="h-age">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Protocol overview -->
+  <div class="protocol-grid">
+    <div class="protocol-card">
+      <div class="eyebrow">About this Test</div>
+      <h3>The Cooper 12-minute Test</h3>
+      <p>A cardiovascular endurance test that estimates your aerobic fitness (VO₂max) from how far you can travel in 12 minutes. It's a practical alternative when you don't have access to a lab VO₂max test, and a sub-maximal protocol you can repeat at home or in the clinic.</p>
+    </div>
+    <div class="protocol-card">
+      <div class="eyebrow">Procedure &amp; Guidelines</div>
+      <h3>How to perform it</h3>
+      <ol>
+        <li>Use a flat, measured surface. A 400&nbsp;m track is ideal, but any safe, measurable course works.</li>
+        <li>Warm up for 5 to 10 minutes with light jogging and stretching.</li>
+        <li>Run, walk, cycle, or row as far as you can in <strong>12 minutes</strong>.</li>
+        <li>Record the total distance covered and enter it below.</li>
+      </ol>
+      <div class="mod-ref">
+        <div class="mod-ref-title">What to record by modality</div>
+        <table class="mod-ref-table">
+          <thead>
+            <tr><th>Modality</th><th>Duration</th><th>Record</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mod-name">Treadmill</td><td>12&nbsp;min</td><td>Total distance (miles or meters)</td></tr>
+            <tr><td class="mod-name">Bike</td><td>12&nbsp;min</td><td>Total distance (miles or km)</td></tr>
+            <tr><td class="mod-name">Rower</td><td>12&nbsp;min</td><td>Total distance (meters)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Subject -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Subject Information</h2>
+      <div class="date-badge">Step 1 of 2</div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Name <span class="label-optional">(optional)</span></label>
+        <input id="f-name" type="text" placeholder="e.g. Jane Smith">
+      </div>
+      <div class="field">
+        <label>Sex</label>
+        <select id="f-sex">
+          <option value="">—</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Age</label>
+        <input id="f-age" type="number" min="10" max="100" placeholder="years">
+      </div>
+      <div class="field">
+        <label>Body mass <span class="label-optional">(optional)</span></label>
+        <div class="combo">
+          <input id="f-weight" type="number" min="20" max="660" step="0.1" placeholder="weight">
+          <select id="f-weight-unit"><option value="lb" selected>lb</option><option value="kg">kg</option></select>
+        </div>
+        <div class="hint">Used for absolute VO₂max (L/min)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Test -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Test Modality &amp; Result</h2>
+      <div class="date-badge">Step 2 of 2</div>
+    </div>
+
+    <div class="mod-grid" role="radiogroup" aria-label="Test modality">
+      <button type="button" class="mod on" data-mod="treadmill" role="radio" aria-checked="true">
+        <span class="mod-ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="4" r="2"/>
+            <path d="M7 22l2-6 3-3-2-4 4-2 3 4 3 1"/>
+            <path d="M9 16l-3 1"/>
+          </svg>
+        </span>
+        <span class="mod-txt"><strong>Treadmill</strong><small>Running · 12 min</small></span>
+      </button>
+      <button type="button" class="mod" data-mod="bike" role="radio" aria-checked="false">
+        <span class="mod-ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="17.5" r="3.5"/>
+            <circle cx="18.5" cy="17.5" r="3.5"/>
+            <path d="M12 17.5V14l-3-3 4-3 2 3h3"/>
+            <circle cx="15" cy="5" r="1"/>
+          </svg>
+        </span>
+        <span class="mod-txt"><strong>Bike</strong><small>Cycling · 12 min</small></span>
+      </button>
+      <button type="button" class="mod" data-mod="rower" role="radio" aria-checked="false">
+        <span class="mod-ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h18"/>
+            <path d="M5 12l3-5M19 12l-3 5"/>
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M8 18h8"/>
+          </svg>
+        </span>
+        <span class="mod-txt"><strong>Rower</strong><small>Indoor row · 12 min</small></span>
+      </button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Distance covered in 12 minutes</label>
+        <div class="combo">
+          <input id="f-distance" type="number" min="0" step="any" placeholder="e.g. 1.5">
+          <select id="f-distance-unit">
+            <option value="mi" selected>mi</option>
+            <option value="km">km</option>
+            <option value="m">m</option>
+          </select>
+        </div>
+        <div class="hint" id="mod-hint">Run, jog, or walk as far as you can in 12 minutes on a treadmill or 400 m track. Record the total distance in miles or meters.</div>
+      </div>
+    </div>
+
+    <div id="err" class="err-box"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btn-calc">Calculate VO₂max</button>
+      <button type="button" class="btn btn-ghost" id="btn-sample">Load sample</button>
+      <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+    </div>
+  </div>
+
+  <!-- Section: Results -->
+  <div class="section" id="results-section">
+    <div class="section-header">
+      <h2 class="section-title">Estimated VO₂max</h2>
+      <div class="date-badge" id="r-mod-badge">—</div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-card-inner">
+          <div class="metric-label">Relative VO₂ Max</div>
+          <div class="metric-value">
+            <span id="r-vo2">—</span><span class="metric-unit">mL/kg/min</span>
+          </div>
+          <div class="badge-container">
+            <div class="percentile-badge badge-gray" id="r-cat">
+              <span class="badge-dot"></span>
+              <span id="r-cat-text">Add age and sex</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-inner">
+          <div class="metric-label">Absolute VO₂ Max</div>
+          <div class="metric-value">
+            <span id="r-abs">—</span><span class="metric-unit">mL/min</span>
+          </div>
+          <div class="badge-container">
+            <div class="percentile-badge badge-gray" id="r-abs-badge">
+              <span class="badge-dot"></span>
+              <span>Add weight to calculate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-inner">
+          <div class="metric-label" id="r-pace-label">Pace</div>
+          <div class="metric-value">
+            <span id="r-pace">—</span><span class="metric-unit" id="r-pace-unit">min·km⁻¹</span>
+          </div>
+          <div class="badge-container">
+            <div class="percentile-badge badge-gray">
+              <span class="badge-dot"></span>
+              <span id="r-distance-text">Enter distance to calculate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fitness-card">
+      <h3>Fitness Band</h3>
+      <div class="fitness-status">
+        <div class="badge-container" id="r-band-badge-wrap">
+          <div class="percentile-badge badge-gray">
+            <span class="badge-dot"></span>
+            <span id="r-band-text">Add age and sex to see your band</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fitness-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#EF4444 0%,#DC2626 100%)"></span>Low</span>
+        <span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#F59E0B 0%,#D97706 100%)"></span>Below Average</span>
+        <span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#FACC15 0%,#EAB308 100%)"></span>Above Average</span>
+        <span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#86EFAC 0%,#4ADE80 100%)"></span>High</span>
+        <span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#22C55E 0%,#16A34A 100%)"></span>Elite</span>
+      </div>
+
+      <div class="fitness-indicator">
+        <div class="fitness-marker" id="r-mark" style="left: 50%"></div>
+      </div>
+      <div class="fitness-scale">
+        <span>15</span><span>25</span><span>35</span><span>45</span><span>55</span><span>65+ mL/kg/min</span>
+      </div>
+    </div>
+
+    <div class="summary" id="r-summary"></div>
+  </div>
+
+  <!-- Section: VO₂ Max Reference Standards -->
+  <div class="section" id="refstd-section">
+    <div class="section-header">
+      <h2 class="section-title">VO₂ Max Reference Standards</h2>
+      <div class="date-badge" id="refstd-sex">Men</div>
+    </div>
+    <div id="refstd-table-wrap"></div>
+    <p style="font-size:0.8rem;color:#9ca3af;margin-top:0.75rem;font-style:italic;">
+      Values are mL/kg/min. Highlighted row is the patient's age band; highlighted cell is the band their estimated VO₂ Max falls into.
+    </p>
+  </div>
+
+  <!-- Methodology -->
+  <details class="references">
+    <summary>Methodology &amp; References</summary>
+    <div class="references-body">
+      VO₂max (mL · kg⁻¹ · min⁻¹) is estimated from the distance you cover in 12 minutes:
+      <ul>
+        <li><strong>Treadmill.</strong> Original Cooper (1968) formula: <code>(D − 504.9) / 44.73</code>, where D is meters.</li>
+        <li><strong>Bike.</strong> <code>(D × 0.50 − 504.9) / 44.73</code>. A bike covers about twice the distance running does for the same oxygen cost, so the distance is scaled down.</li>
+        <li><strong>Rower.</strong> <code>(D × 1.10 − 504.9) / 44.73</code>. Rowing costs more oxygen per meter than running because the seat has to move with you, so the distance is scaled up.</li>
+      </ul>
+      Fitness bands use age- and sex-adjusted VO₂max norms from the Cooper Institute and ACSM. These are estimates, not a replacement for a lab VO₂max test. Talk to your physician before doing a maximal-effort test.
+    </div>
+  </details>
+
+</div>
+
+<div class="page-footer">
+  <span class="em">Early Medical®</span> &nbsp;·&nbsp; © 2026 PA IP LLC. All Rights Reserved.
+</div>
+
+<script>
+/* ───────────── Constants ───────────── */
+const MOD_HINTS = {
+  treadmill: 'Run, jog, or walk as far as you can in 12 minutes on a treadmill or 400 m track. Record the total distance in miles or meters.',
+  bike:      'Cycle as far as you can in 12 minutes on a stationary or outdoor bike. Record the total distance in miles or kilometers. If your bike only shows calories, this calculator needs distance instead.',
+  rower:     'Row as far as you can in 12 minutes on a Concept2 or equivalent indoor rower. Record the total distance in meters (the default on the monitor).',
+};
+const MOD_DEFAULT_UNIT = { treadmill: 'mi', bike: 'mi', rower: 'm' };
+const MOD_PLACEHOLDER  = { treadmill: 'e.g. 1.5', bike: 'e.g. 3.5', rower: 'e.g. 2750' };
+const MOD_LABEL = { treadmill: 'Treadmill', bike: 'Bike', rower: 'Rower' };
+const MOD_SCALE = { treadmill: 1.00, bike: 0.50, rower: 1.10 };
+
+/*
+  CPET-aligned VO₂ Max reference bands.
+  Each row: {ageLabel, ageMax, bins:[lowUpper, baUpper, aaUpper, highUpper]}
+  - x < lowUpper          → Low
+  - lowUpper ≤ x < baUpper → Below Average
+  - baUpper  ≤ x < aaUpper → Above Average
+  - aaUpper  ≤ x < highUpper → High
+  - x ≥ highUpper          → Elite
+  Men: copied verbatim from the EM CPET report (Forgan, 2026-03-31).
+  Women: matching age buckets, ACSM/FRIEND-style values.
+*/
+const NORMS = {
+  male: [
+    { ageLabel: '18-19', ageMax: 19, bins: [38, 46, 50, 58] },
+    { ageLabel: '20-29', ageMax: 29, bins: [36, 43, 49, 56] },
+    { ageLabel: '30-39', ageMax: 39, bins: [35, 40, 46, 53] },
+    { ageLabel: '40-49', ageMax: 49, bins: [34, 39, 44, 52] },
+    { ageLabel: '50-59', ageMax: 59, bins: [29, 36, 41, 50] },
+    { ageLabel: '60-69', ageMax: 69, bins: [25, 30, 36, 46] },
+    { ageLabel: '70-79', ageMax: 79, bins: [21, 25, 30, 41] },
+    { ageLabel: '≥80',   ageMax: 999, bins: [18, 23, 26, 36] },
+  ],
+  female: [
+    { ageLabel: '18-19', ageMax: 19, bins: [30, 35, 39, 45] },
+    { ageLabel: '20-29', ageMax: 29, bins: [28, 33, 37, 44] },
+    { ageLabel: '30-39', ageMax: 39, bins: [26, 31, 35, 42] },
+    { ageLabel: '40-49', ageMax: 49, bins: [24, 29, 33, 40] },
+    { ageLabel: '50-59', ageMax: 59, bins: [22, 26, 30, 36] },
+    { ageLabel: '60-69', ageMax: 69, bins: [20, 24, 28, 34] },
+    { ageLabel: '70-79', ageMax: 79, bins: [17, 21, 25, 31] },
+    { ageLabel: '≥80',   ageMax: 999, bins: [15, 19, 22, 28] },
+  ],
+};
+const CAT_LABELS  = ['Low', 'Below Average', 'Above Average', 'High', 'Elite'];
+const CAT_BADGES  = ['badge-red', 'badge-amber', 'badge-yellow', 'badge-lightgreen', 'badge-green'];
+
+/* ───────────── Helpers ───────────── */
+function toMeters(v, u){
+  const n = parseFloat(v);
+  if (!isFinite(n) || n <= 0) return null;
+  return u === 'km' ? n*1000 : u === 'mi' ? n*1609.344 : n;
+}
+function lbToKg(lb){ return lb * 0.453592; }
+function vo2max(distance_m, mod){
+  if (distance_m == null || distance_m <= 0) return null;
+  const v = (distance_m * MOD_SCALE[mod] - 504.9) / 44.73;
+  return v > 0 ? v : 0;
+}
+function categorize(vo2, age, sex){
+  if (!sex || !age || !isFinite(vo2)) return { label: 'No norm', badge: 'badge-gray', idx: -1, row: null };
+  const table = NORMS[sex];
+  const row = table && table.find(r => age <= r.ageMax);
+  if (!row) return { label: 'No norm', badge: 'badge-gray', idx: -1, row: null };
+  let idx = 4; // default: Elite
+  for (let i = 0; i < row.bins.length; i++) {
+    if (vo2 < row.bins[i]) { idx = i; break; }
+  }
+  return { label: CAT_LABELS[idx], badge: CAT_BADGES[idx], idx, row };
+}
+function gaugePercent(vo2){
+  const lo = 15, hi = 65;
+  return Math.max(2, Math.min(98, ((vo2 - lo)/(hi - lo)) * 100));
+}
+function fmtPace(secPerUnit){
+  if (!isFinite(secPerUnit) || secPerUnit <= 0) return '—';
+  const m = Math.floor(secPerUnit / 60);
+  const s = Math.round(secPerUnit - m*60);
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+
+/* ───────────── Modality pills ───────────── */
+function getMod(){
+  const el = document.querySelector('.mod.on');
+  return el ? el.dataset.mod : 'treadmill';
+}
+function selectMod(mod){
+  document.querySelectorAll('.mod').forEach(p => {
+    const on = p.dataset.mod === mod;
+    p.classList.toggle('on', on);
+    p.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  document.getElementById('mod-hint').textContent = MOD_HINTS[mod];
+  document.getElementById('f-distance-unit').value = MOD_DEFAULT_UNIT[mod];
+  document.getElementById('f-distance').placeholder = MOD_PLACEHOLDER[mod];
+}
+document.querySelectorAll('.mod').forEach(p => p.addEventListener('click', () => selectMod(p.dataset.mod)));
+
+/* ───────────── Update header patient card ───────────── */
+function syncPatientCard(){
+  const name = (document.getElementById('f-name').value || '').trim();
+  const sex  = document.getElementById('f-sex').value;
+  const age  = document.getElementById('f-age').value;
+  document.getElementById('h-name').textContent = name || '—';
+  document.getElementById('h-sex').textContent  = sex ? (sex === 'male' ? 'Male' : 'Female') : '—';
+  document.getElementById('h-age').textContent  = age ? `${age} years` : '—';
+}
+['f-name','f-sex','f-age'].forEach(id => {
+  document.getElementById(id).addEventListener('input', syncPatientCard);
+  document.getElementById(id).addEventListener('change', syncPatientCard);
+});
+
+/* ───────────── Set badge ───────────── */
+function setBadge(el, badgeClass, text){
+  el.className = 'percentile-badge ' + badgeClass;
+  // re-create inner dot + text
+  el.innerHTML = `<span class="badge-dot"></span><span>${text}</span>`;
+}
+
+/* ───────────── Calculate ───────────── */
+function calculate(){
+  const err = document.getElementById('err');
+  err.classList.remove('show');
+  err.textContent = '';
+
+  const name   = (document.getElementById('f-name').value || '').trim();
+  const sex    = document.getElementById('f-sex').value || null;
+  const ageRaw = document.getElementById('f-age').value;
+  const age    = ageRaw ? parseInt(ageRaw, 10) : null;
+  const wRaw   = parseFloat(document.getElementById('f-weight').value);
+  const wUnit  = document.getElementById('f-weight-unit').value;
+  const weight_kg = isFinite(wRaw) && wRaw > 0 ? (wUnit === 'lb' ? lbToKg(wRaw) : wRaw) : null;
+
+  const mod    = getMod();
+  const dRaw   = document.getElementById('f-distance').value;
+  const dUnit  = document.getElementById('f-distance-unit').value;
+  const meters = toMeters(dRaw, dUnit);
+
+  if (meters == null) {
+    err.textContent = 'Enter the distance covered in 12 minutes.';
+    err.classList.add('show');
+    document.getElementById('results-section').classList.remove('show');
+    return;
+  }
+
+  const vo2 = vo2max(meters, mod);
+  const cat = categorize(vo2, age, sex);
+  const abs = weight_kg ? (vo2 * weight_kg / 1000) : null;
+
+  const speed_kmh = (meters / 1000) * 5;
+  const secPer500 = (12 * 60) / (meters / 500);
+  const secPerKm  = (12 * 60) / (meters / 1000);
+
+  // Header patient card
+  syncPatientCard();
+
+  // Results badges/values
+  document.getElementById('r-mod-badge').textContent = `${MOD_LABEL[mod]} · ${(meters/1000).toFixed(2)} km`;
+
+  document.getElementById('r-vo2').textContent = vo2.toFixed(1);
+  setBadge(document.getElementById('r-cat'), cat.badge, cat.label);
+
+  if (abs != null) {
+    // abs comes back as L/min; render as mL/min for CPET parity
+    document.getElementById('r-abs').textContent = Math.round(abs * 1000);
+    setBadge(document.getElementById('r-abs-badge'), 'badge-lightgreen', `${wRaw.toFixed(1)} ${wUnit}`);
+  } else {
+    document.getElementById('r-abs').textContent = '—';
+    setBadge(document.getElementById('r-abs-badge'), 'badge-gray', 'Add weight to calculate');
+  }
+
+  // Pace varies by modality
+  const paceEl = document.getElementById('r-pace');
+  const paceUnit = document.getElementById('r-pace-unit');
+  const paceLabel = document.getElementById('r-pace-label');
+  if (mod === 'rower') {
+    paceEl.textContent = fmtPace(secPer500);
+    paceUnit.textContent = '/500 m';
+    paceLabel.textContent = '500 m Split';
+  } else if (mod === 'bike') {
+    paceEl.textContent = speed_kmh.toFixed(1);
+    paceUnit.textContent = 'km/h';
+    paceLabel.textContent = 'Average Speed';
+  } else {
+    paceEl.textContent = fmtPace(secPerKm);
+    paceUnit.textContent = '/km';
+    paceLabel.textContent = 'Average Pace';
+  }
+  document.querySelector('#results-section .metrics-grid .metric-card:nth-child(3) .percentile-badge')
+    .innerHTML = `<span class="badge-dot"></span><span>${(meters/1000).toFixed(2)} km · ${(meters/1609.344).toFixed(2)} mi</span>`;
+
+  // Fitness band
+  document.getElementById('r-mark').style.left = gaugePercent(vo2) + '%';
+  if (cat.label !== 'No norm') {
+    const bandWrap = document.getElementById('r-band-badge-wrap');
+    bandWrap.innerHTML = `<div class="percentile-badge ${cat.badge}"><span class="badge-dot"></span><span>${cat.label} · ${sex === 'female' ? 'Women' : 'Men'} aged ${age}</span></div>`;
+  } else {
+    const bandWrap = document.getElementById('r-band-badge-wrap');
+    bandWrap.innerHTML = `<div class="percentile-badge badge-gray"><span class="badge-dot"></span><span>Add age + sex for fitness band</span></div>`;
+  }
+
+  // Summary
+  const who = name || 'The subject';
+  let summary = `<strong>${who}</strong> covered <strong>${(meters/1000).toFixed(2)} km</strong> in 12 minutes on the ${MOD_LABEL[mod].toLowerCase()}. Estimated VO₂max: <strong>${vo2.toFixed(1)} mL · kg⁻¹ · min⁻¹</strong>`;
+  if (cat.label !== 'No norm') {
+    summary += `, which is <strong>${cat.label}</strong> for ${sex === 'female' ? 'women' : 'men'} aged ${age}.`;
+  } else {
+    summary += `. Add age and sex above to compare against the population norms.`;
+  }
+  document.getElementById('r-summary').innerHTML = summary;
+
+  // Render reference standards table (only when we have age + sex)
+  renderRefTable(age, sex, vo2);
+
+  document.getElementById('results-section').classList.add('show');
+  document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ───────────── Reference standards table ───────────── */
+function rangeCellHtml(row, colIdx){
+  const b = row.bins;
+  switch(colIdx){
+    case 0: return `&lt;${b[0]}`;
+    case 1: return `${b[0]}-${b[1]-1}`;
+    case 2: return `${b[1]}-${b[2]-1}`;
+    case 3: return `${b[2]}-${b[3]-1}`;
+    case 4: return `≥${b[3]}`;
+  }
+}
+function renderRefTable(age, sex, vo2){
+  const wrap = document.getElementById('refstd-table-wrap');
+  const sec  = document.getElementById('refstd-section');
+  if (!age || !sex) {
+    sec.classList.remove('show');
+    return;
+  }
+  const rows = NORMS[sex];
+  document.getElementById('refstd-sex').textContent = sex === 'female' ? 'Women' : 'Men';
+  const patientRow = rows.find(r => age <= r.ageMax);
+  const patientCat = categorize(vo2, age, sex);
+
+  let html = '<table class="vo2max-table"><thead><tr>';
+  html += '<th>Age</th>';
+  CAT_LABELS.forEach(l => html += `<th>${l}</th>`);
+  html += '</tr></thead><tbody>';
+
+  rows.forEach(r => {
+    const isCurrentRow = r === patientRow;
+    html += `<tr${isCurrentRow ? ' class="current-age-row"' : ''}>`;
+    html += `<td>${r.ageLabel}</td>`;
+    for (let c = 0; c < CAT_LABELS.length; c++) {
+      const isCurrentCell = isCurrentRow && c === patientCat.idx;
+      html += `<td${isCurrentCell ? ' class="current-performance"' : ''}>${rangeCellHtml(r, c)}</td>`;
+    }
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+  sec.classList.add('show');
+}
+
+/* ───────────── Sample / Reset ───────────── */
+function loadSample(){
+  document.getElementById('f-name').value = 'Jane Smith';
+  document.getElementById('f-age').value = 42;
+  document.getElementById('f-sex').value = 'female';
+  document.getElementById('f-weight').value = 150;
+  document.getElementById('f-weight-unit').value = 'lb';
+  selectMod('treadmill');
+  document.getElementById('f-distance').value = 1.5;
+  document.getElementById('f-distance-unit').value = 'mi';
+  syncPatientCard();
+  calculate();
+}
+function resetForm(){
+  document.querySelectorAll('input').forEach(i => i.value = '');
+  document.getElementById('f-sex').value = '';
+  document.getElementById('f-weight-unit').value = 'lb';
+  selectMod('treadmill');
+  document.getElementById('results-section').classList.remove('show');
+  document.getElementById('refstd-section').classList.remove('show');
+  document.getElementById('err').classList.remove('show');
+  syncPatientCard();
+}
+
+/* ───────────── Bindings ───────────── */
+document.getElementById('btn-calc').addEventListener('click', calculate);
+document.getElementById('btn-sample').addEventListener('click', loadSample);
+document.getElementById('btn-reset').addEventListener('click', resetForm);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+    e.preventDefault();
+    calculate();
+  }
+});
+</script>
+
+</body>
+</html>
